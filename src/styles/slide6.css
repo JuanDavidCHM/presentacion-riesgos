@@ -1,0 +1,639 @@
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
+.slide6{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  background:radial-gradient(circle at top left,#0c1a2b,#060c16);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:'Montserrat',sans-serif;
+}
+
+.slide6 .bg-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+  linear-gradient(rgba(0,180,216,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,180,216,.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  z-index:1;
+}
+
+/* ============================
+   FONDO DECORATIVO
+============================ */
+
+.slide6::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  top:-150px;
+  left:-150px;
+
+  background:radial-gradient(
+    circle,
+    rgba(0,180,216,.18),
+    transparent 70%
+  );
+
+  filter:blur(80px);
+  z-index:0;
+}
+
+.slide6::after{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  bottom:-180px;
+  right:-180px;
+
+  background:radial-gradient(
+    circle,
+    rgba(245,158,11,.15),
+    transparent 70%
+  );
+
+  filter:blur(80px);
+  z-index:0;
+}
+
+/* ============================
+   CONTENEDOR INTERNO
+============================ */
+
+.slide6 .slide-container{
+  position:relative;
+  width:90%;
+  height:85%;
+  background:rgba(9,18,32,.94);
+  border-radius:24px;
+  box-shadow:0 25px 70px rgba(0,0,0,.6);
+  padding:40px 60px;
+  display:flex;
+  flex-direction:column;
+  color:#e2e8f0;
+  z-index:2;
+  opacity:0;
+  transform:translateY(20px);
+}
+
+.slide6.active .slide-container{
+  animation:fadeInSlide .8s ease-out forwards;
+}
+
+/* ============================
+   HEADER
+============================ */
+
+.slide6 .header-section{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:30px;
+  border-left:5px solid #f59e0b;
+  padding-left:20px;
+}
+
+.slide6 .subtitle{
+  color:#00b4d8;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.slide6 .main-title{
+  font-size:38px;
+  font-weight:800;
+  color:white;
+  margin:0;
+}
+
+/* ============================
+   CONTENT AREA
+============================ */
+
+.slide6 .content-area{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:40px;
+  flex-grow:1;
+}
+
+/* ============================
+   LEFT COLUMN
+============================ */
+
+.slide6 .left-column{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* ============================
+   CONTEXT BOX (MEJORADO Y COMPACTO)
+============================ */
+
+.slide6 .context-box{
+  display:flex;
+  gap:10px;
+
+  background:linear-gradient(
+    135deg,
+    rgba(0,180,216,.18),
+    rgba(0,180,216,.05)
+  );
+
+  border:1px solid rgba(0,180,216,.35);
+  border-left:6px solid #00b4d8;
+
+  padding:14px 18px;
+
+  border-radius:12px;
+
+  box-shadow:
+    0 4px 14px rgba(0,0,0,.35),
+    0 0 10px rgba(0,180,216,.15);
+
+  backdrop-filter:blur(4px);
+}
+
+.slide6 .context-box .icon{
+  font-size:18px;
+  color:#00b4d8;
+}
+
+.slide6 .context-box .title{
+  font-weight:700;
+  color:#00b4d8;
+  text-transform:uppercase;
+  font-size:15px;
+  letter-spacing:.5px;
+}
+
+.slide6 .context-box .description{
+  color:#cbd5e1;
+  font-size:14px;
+}
+
+
+/* ============================
+   RISK BASE (COMPACTO)
+============================ */
+
+.slide6 .risk-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:18px 22px;
+
+  border-radius:14px;
+
+  border:1px solid rgba(148,163,184,.25);
+
+  gap:14px;
+
+  background:linear-gradient(
+    135deg,
+    rgba(15,23,42,.9),
+    rgba(30,41,59,.7)
+  );
+
+  box-shadow:
+    0 4px 16px rgba(0,0,0,.35),
+    inset 0 0 0 1px rgba(255,255,255,.03);
+
+  backdrop-filter:blur(4px);
+
+  transition:all .25s ease;
+}
+
+.slide6 .risk-box:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+
+
+/* ============================
+   ICON
+============================ */
+
+.slide6 .risk-box .icon{
+  width:38px;
+  height:38px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:18px;
+
+  border-radius:10px;
+
+  box-shadow:
+    inset 0 0 6px rgba(0,0,0,.2);
+}
+
+
+/* ============================
+   CONTENT
+============================ */
+
+.slide6 .risk-box .content{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:4px;
+}
+
+.slide6 .risk-box .title{
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:#94a3b8;
+}
+
+.slide6 .risk-box .level{
+  font-size:20px;
+  font-weight:800;
+  color:white;
+}
+
+.slide6 .risk-box .description{
+  font-size:14px;
+  color:#cbd5e1;
+  opacity:.9;
+}
+
+.slide6 .risk-box .level-number{
+  font-size:26px;
+  font-weight:900;
+
+  padding-left:14px;
+
+  border-left:1px solid rgba(255,255,255,.15);
+
+  display:flex;
+  align-items:center;
+}
+
+
+/* ============================
+   IMPACTO
+============================ */
+
+.slide6 .risk-impact{
+  background:linear-gradient(
+    135deg,
+    rgba(239,68,68,.18),
+    rgba(239,68,68,.05)
+  );
+
+  border:1px solid rgba(239,68,68,.4);
+  border-left:7px solid #ef4444;
+}
+
+.slide6 .risk-impact .icon{
+  color:#ef4444;
+  background:rgba(239,68,68,.15);
+}
+
+.slide6 .risk-impact .level-number{
+  color:#ef4444;
+}
+
+
+/* ============================
+   PROBABILIDAD
+============================ */
+
+.slide6 .risk-probability{
+  background:linear-gradient(
+    135deg,
+    rgba(34,197,94,.18),
+    rgba(34,197,94,.05)
+  );
+
+  border:1px solid rgba(34,197,94,.4);
+  border-left:7px solid #22c55e;
+}
+
+.slide6 .risk-probability .icon{
+  color:#22c55e;
+  background:rgba(34,197,94,.15);
+}
+
+.slide6 .risk-probability .level-number{
+  color:#22c55e;
+}
+
+
+/* ============================
+   CONCLUSION
+============================ */
+
+.slide6 .risk-conclusion{
+  background:linear-gradient(
+    135deg,
+    rgba(234,179,8,.18),
+    rgba(234,179,8,.05)
+  );
+
+  border:1px solid rgba(234,179,8,.4);
+  border-left:7px solid #eab308;
+}
+
+.slide6 .risk-conclusion .icon{
+  color:#eab308;
+  background:rgba(234,179,8,.15);
+}
+
+.slide6 .risk-conclusion .level-number{
+  color:#eab308;
+}
+
+
+/* ============================
+   RIESGO TOTAL (TRANSPARENTE)
+============================ */
+
+.slide6 .risk-total{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+
+  background:rgba(245,158,11,.08);   /* más transparente */
+
+  border:1px solid rgba(245,158,11,.35);
+
+  border-radius:14px;
+
+  padding:14px 24px;
+
+  font-size:18px;
+  font-weight:700;
+
+  color:#eab308;
+
+  box-shadow:
+    0 4px 12px rgba(0,0,0,.25);
+
+  backdrop-filter:blur(3px);
+
+  transition:all .25s ease;
+}
+
+.slide6 .risk-total:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+
+/* ============================
+   OVALO PARA EL NIVEL
+============================ */
+
+.slide6 .risk-total .risk-level{
+  background:#facc15;
+
+  color:#000;
+
+  padding:4px 14px;
+
+  border-radius:999px;
+
+  font-weight:800;
+
+  font-size:14px;
+
+  box-shadow:
+    inset 0 0 6px rgba(0,0,0,.15);
+}
+
+/* ============================
+   DIAGRAMA ARQUITECTURA
+============================ */
+
+.slide6 .right-column{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* tarjeta del diagrama */
+
+.slide6 .diagram-card{
+  width:100%;
+  height:100%;
+  background:rgba(15,23,42,.5);
+  border:1px solid rgba(0,180,216,.2);
+  border-radius:20px;
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  padding:45px 40px;
+  gap:14px; /* 🔹 separación entre niveles */
+}
+
+/* ============================
+   NIVELES
+============================ */
+
+.slide6 .arch-level{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin:4px 0;
+}
+
+/* ============================
+   NODOS
+============================ */
+
+.slide6 .node-box{
+  background:rgba(13,25,41,.9);
+  border:2px solid #334155;
+  padding:14px 22px;
+  border-radius:12px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  min-width:170px;
+  text-align:center;
+
+  transition:.25s;
+}
+
+.slide6 .node-box:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+
+/* load balancer */
+
+.slide6 .node-box.lb{
+  border-color:#ffd166;
+  box-shadow:0 0 12px rgba(255,209,102,.2);
+}
+
+/* iconos */
+
+.slide6 .node-icon{
+  font-size:1.5rem;
+  margin-bottom:6px;
+  color:#00b4d8;
+}
+
+.slide6 .node-label{
+  font-weight:700;
+  font-size:13px;
+}
+
+.slide6 .node-sub{
+  font-size:11px;
+  color:#94a3b8;
+}
+
+/* ============================
+   LINEA VERTICAL
+============================ */
+
+.slide6 .connector-line{
+  width:2px;
+  height:36px;
+  background:linear-gradient(#334155,#64748b);
+}
+
+/* ============================
+   RAMIFICACION
+============================ */
+
+.slide6 .branch-connector{
+  width:260px;
+  height:40px;
+  position:relative;
+}
+
+.slide6 .branch-connector::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:2px;
+  height:20px;
+  background:#334155;
+  transform:translateX(-50%);
+}
+
+.slide6 .branch-connector::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:#334155;
+}
+
+/* ============================
+   CLUSTER DATABASE
+============================ */
+
+.slide6 .db-cluster{
+  display:flex;
+  gap:45px;
+  position:relative;
+
+  margin-top:14px;
+}
+
+/* etiqueta */
+
+.slide6 .cluster-label{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+
+  background:#00b4d8;
+  color:#000;
+
+  font-size:10px;
+  font-weight:800;
+
+  padding:3px 12px;
+  border-radius:10px;
+}
+
+/* sincronización */
+
+.slide6 .sync-arrow{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+
+  color:#4caf50;
+  background:#091220;
+
+  padding:5px;
+  border-radius:50%;
+  font-size:12px;
+}
+
+/* replica */
+
+.slide6 .node-box.replica{
+  border-color:#64748b;
+  opacity:.9;
+}
+
+/* ============================
+   FOOTER
+============================ */
+
+.slide6 .footer{
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+
+.slide6 .page-number{
+  background:#1e293b;
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  color:white;
+  font-weight:800;
+}
+
+/* ============================
+   ANIMACION
+============================ */
+
+@keyframes fadeInSlide{
+  to{
+  opacity:1;
+  transform:translateY(0);
+  }
+}

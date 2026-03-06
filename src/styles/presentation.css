@@ -1,0 +1,37 @@
+/* Contenedor principal de la presentación */
+.presentation {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  transition: transform 0.7s ease-in-out;
+}
+
+/* Cada slide */
+.slide {
+  flex: 0 0 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Barra de progreso */
+.progress-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: #00c6ff;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Contador de slide */
+.slide-counter {
+  position: fixed;
+  bottom: 15px;
+  right: 25px;
+  font-size: 14px;
+  color: #ffffffaa;
+  font-family: 'Roboto Mono', monospace;
+}

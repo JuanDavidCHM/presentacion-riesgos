@@ -1,0 +1,352 @@
+/* ============================
+   VARIABLES
+============================ */
+:root {
+  --blue-light: #00b4d8;
+  --blue-glow: #00e5ff;
+  --yellow: #ffd166;
+  --green: #06d6a0;
+  --red: #ef476f;
+  --dark-bg: #0c1a2b;
+  --dark-overlay: rgba(9,18,32,.9);
+  --text-light: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-dark: #222;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
+.slide7 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(0,180,216,.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0,180,216,.08), transparent 40%),
+    radial-gradient(circle at top left, var(--dark-bg), #060c16);
+}
+
+/* GRID TECNOLÓGICO */
+.slide7 .bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,180,216,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,216,.05) 1px, transparent 1px);
+  background-size: 55px 55px;
+  z-index: 1;
+}
+
+/* Glow ambiental */
+.slide7::before,
+.slide7::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+.slide7::before {
+  width: 650px;
+  height: 650px;
+  top: -180px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(0,180,216,.2), transparent 70%);
+  filter: blur(90px);
+}
+.slide7::after {
+  width: 500px;
+  height: 500px;
+  bottom: -200px;
+  right: -150px;
+  background: radial-gradient(circle, rgba(0,180,216,.12), transparent 70%);
+  filter: blur(100px);
+}
+
+/* ============================
+   CONTENEDOR INTERNO
+============================ */
+.slide7 .slide-container {
+  position: relative;
+  width: 90%;
+  height: 85%;
+  background: var(--dark-overlay);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05);
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-light);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.slide7.active .slide-container {
+  animation: fadeInSlide7 .8s ease-out forwards;
+}
+
+/* ============================
+   HEADER
+============================ */
+.slide7 .header-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  border-left: 4px solid var(--blue-light);
+  padding-left: 20px;
+}
+.slide7 .subtitle {
+  color: var(--blue-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.slide7 .main-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  position: relative;
+  text-shadow: 0 0 12px rgba(0,180,216,.5), 0 0 30px rgba(0,180,216,.2);
+}
+.slide7 .main-title::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 250%;
+  height: 1px;
+  background: rgba(180,190,200,0.35);
+}
+.slide7 .main-title:hover::after {
+  opacity: 1;
+  filter: blur(.5px);
+}
+
+/* ============================
+   CONTENT AREA
+============================ */
+.slide7 .content-area {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  flex-grow: 1;
+  align-items: center;
+}
+
+/* BULLET SECTION */
+.slide7 .text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.slide7 .bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 12px;
+  position: relative;
+  transition: transform .3s ease;
+}
+.slide7 .bullet-item::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 46px;
+  width: 85%;
+  height: .8px;
+  background: rgba(180,190,200,0.25);
+}
+.slide7 .bullet-item:hover { transform: translateX(5px); }
+.slide7 .bullet-icon {
+  color: var(--yellow);
+  font-size: 1.4rem;
+  margin-top: 4px;
+  width: 32px;
+  text-align: center;
+  transition: all .3s;
+}
+.slide7 .bullet-item:hover .bullet-icon {
+  transform: scale(1.2);
+  color: var(--blue-glow);
+}
+.slide7 .bullet-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+.slide7 .highlight {
+  color: var(--blue-glow);
+  font-weight: 700;
+}
+
+/* ============================
+   VISUAL DIAGRAM & WHITEBOARD
+============================ */
+.slide7 .visual-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+.slide7 .diagram-container {
+  position: relative;
+  width: 500px;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 24px;
+  background: radial-gradient(circle, rgba(15,31,47,.85), rgba(5,10,15,1));
+  border: 1px solid rgba(255,255,255,.05);
+  box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 40px rgba(0,180,216,.05);
+  overflow: hidden;
+}
+.slide7 .whiteboard {
+  position: absolute;
+  width: 220px;
+  height: 140px;
+  background: rgba(15,31,47,.9);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(0,229,255,.35);
+  box-shadow: 0 0 30px rgba(0,229,255,.15), 0 10px 25px rgba(0,0,0,.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+.slide7 .wb-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue-glow);
+  margin-bottom: 12px;
+  text-shadow: 0 0 10px rgba(0,229,255,.5);
+}
+.slide7 .wb-diagram {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.slide7 .wb-box {
+  width: 30px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.05);
+}
+
+/* ============================
+   STICKY NOTES
+============================ */
+.slide7 .sticky-note {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.4);
+  z-index: 15;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.slide7 .note-1 { background: var(--yellow); top: 20px; left: 20px; transform: rotate(-6deg); }
+.slide7 .note-2 { background: var(--green); top: 40px; right: 25px; transform: rotate(4deg); }
+.slide7 .note-3 { background: var(--red); bottom: 20px; left: 80px; transform: rotate(-3deg); }
+
+/* ============================
+   ROLES
+============================ */
+.slide7 .role-avatar {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  z-index: 20;
+  border: 2px solid rgba(255,255,255,.1);
+  transition: all .35s ease;
+}
+.slide7 .role-avatar:hover { box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+
+/* ============================
+   ANIMACIONES FLOTANTES REUTILIZABLES
+============================ */
+@keyframes floatX { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(-15px);} }
+@keyframes floatY { 0%,100%{transform:translateY(-50%);} 50%{transform:translateY(calc(-50% - 15px));} }
+
+.slide7 .role-dev:hover { animation: floatX 1.8s ease-in-out infinite; }
+.slide7 .role-qa:hover  { animation: floatX 1.8s ease-in-out infinite; }
+.slide7 .role-ops:hover { animation: floatY 1.8s ease-in-out infinite; }
+.slide7 .role-arch:hover{ animation: floatY 1.8s ease-in-out infinite; }
+
+/* Posiciones y colores */
+.slide7 .role-dev { top:30px; left:50%; transform:translateX(-50%); background: linear-gradient(135deg,#3a86ff,#2759ff); box-shadow:0 0 20px rgba(58,134,255,.4);}
+.slide7 .role-ops { left:30px; top:50%; transform:translateY(-50%); background: linear-gradient(135deg,#ef476f,#d6305a); box-shadow:0 0 20px rgba(239,71,111,.4);}
+.slide7 .role-qa { bottom:30px; left:50%; transform:translateX(-50%); background: linear-gradient(135deg,#06d6a0,#04ad82); box-shadow:0 0 20px rgba(6,214,160,.4);}
+.slide7 .role-arch { right:30px; top:50%; transform:translateY(-50%); background: linear-gradient(135deg,#ffd166,#ffbd2e); color: var(--text-dark); box-shadow:0 0 20px rgba(255,209,102,.4);}
+
+/* ============================
+   CONECTORES
+============================ */
+.slide7 .connector { position:absolute; background: rgba(255,255,255,.18); z-index:6; }
+.slide7 .conn-dev, .slide7 .conn-qa { width:2px; height:95px; left:50%; transform:translateX(-50%);}
+.slide7 .conn-dev{ top:90px;} .slide7 .conn-qa{ bottom:90px;}
+.slide7 .conn-ops, .slide7 .conn-arch { height:2px; width:110px; transform:translateY(-50%);}
+.slide7 .conn-ops{ left:90px; top:50%;} .slide7 .conn-arch{ right:90px; top:50%;}
+
+/* ============================
+   FOOTER
+============================ */
+.slide7 .footer {
+  margin-top:auto;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.slide7 .page-number {
+  background: var(--blue-light);
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#000;
+  font-weight:800;
+  box-shadow:0 0 12px rgba(0,180,216,.6);
+}
+
+/* ============================
+   ANIMACIONES
+============================ */
+@keyframes fadeInSlide7 { to{ opacity:1; transform:translateY(0); } }
+@keyframes pulseRing { 0%,100%{transform:scale(.9);opacity:.5;} 50%{transform:scale(1);opacity:.8;} }
+@keyframes dataFlow { 0%,100%{opacity:.2;} 50%{opacity:.8;} }
+
+.mb-1{margin-bottom:4px;}

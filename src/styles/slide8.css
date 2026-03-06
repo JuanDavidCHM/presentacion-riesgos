@@ -1,0 +1,545 @@
+/* ============================
+   VARIABLES
+============================ */
+:root {
+  --blue-light: #00b4d8;
+  --blue-glow: #00e5ff;
+  --yellow: #ffd166;
+  --green: #06d6a0;
+  --red: #ef476f;
+  --purple: #b5179e;
+  --orange: #f8961e;
+  --dark-bg: #0c1a2b;
+  --dark-overlay: rgba(9,18,32,.9);
+  --text-light: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-dark: #222;
+  --step-inactive: #4a5568;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+============================ */
+.slide8 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #09111e;
+  box-sizing: border-box;
+}
+
+.slide8 * {
+  box-sizing: border-box;
+}
+
+/* GRID CON RAYAS DIAGONALES */
+.slide8 .bg-grid {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 15px,
+    transparent 15px,
+    transparent 30px
+  );
+  z-index: 1;
+}
+
+/* GLOW AMBIENTAL */
+.slide8 .bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  filter: blur(100px);
+}
+
+.slide8 .circle-1 {
+  width: 700px;
+  height: 700px;
+  top: -100px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(0,180,216,.15), transparent 70%);
+}
+
+/* ============================
+   CONTENEDOR INTERNO
+============================ */
+.slide8 .slide-container {
+  position: relative;
+  width: 90%;
+  max-width: 1300px;
+  height: 90%;
+  background: rgba(12, 26, 43, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05);
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-light);
+  z-index: 2;
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSlide8 .8s ease-out forwards;
+}
+
+@keyframes fadeInSlide8 {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================
+   HEADER
+============================ */
+.slide8 .header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  padding-bottom: 25px;
+  position: relative;
+
+  opacity: 0;
+  animation: fadeUp .7s ease forwards;
+  animation-delay: .3s;
+}
+
+.slide8 .header-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.15) 0%,
+    rgba(255,255,255,0.05) 100%
+  );
+}
+
+.slide8 .header-section > div:first-child {
+  border-left: 5px solid var(--green);
+  padding-left: 20px;
+}
+
+.slide8 .subtitle {
+  color: var(--blue-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.slide8 .main-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(0,180,216,.3);
+}
+
+/* ============================
+   CONTENT AREA
+============================ */
+.slide8 .content-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  flex-grow: 1;
+}
+
+/* ============================
+   BULLETS
+============================ */
+.slide8 .bullets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.slide8 .bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 18px 24px;
+  border-radius: 8px;
+  border-left: 6px solid transparent;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    background .3s ease,
+    box-shadow .3s ease;
+
+  opacity: 0;
+  animation: fadeRight .6s ease forwards;
+}
+
+
+.slide8.active .bullet-item{
+  transform: translateX(0);
+}
+
+.slide8 .bullet-item:nth-child(1){animation-delay:.6s;}
+.slide8 .bullet-item:nth-child(2){animation-delay:.8s;}
+.slide8 .bullet-item:nth-child(3){animation-delay:1s;}
+.slide8 .bullet-item:nth-child(4){animation-delay:1.2s;}
+.slide8 .bullet-item:nth-child(5){animation-delay:1.4s;}
+
+
+.slide8 .bullet-icon {
+  font-size: 1.5rem;
+  width: 35px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform .3s ease;
+}
+
+.slide8 .bullet-item:hover .bullet-icon {
+  transform: scale(1.15);
+}
+
+.slide8 .bullet-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.slide8 .bullet-highlight {
+  color: white;
+  font-weight: 700;
+}
+
+
+/* ============================
+   EFECTO ILUMINACIÓN HOVER
+============================ */
+
+.slide8 .bullet-item:hover{
+  transform: translateY(-4px) translateX(4px) scale(1.015);
+}
+
+/* icono glow */
+.slide8 .bullet-item:hover .bullet-icon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 6px currentColor)
+          drop-shadow(0 0 12px currentColor);
+}
+
+/* glow base */
+.slide8 .bullet-item{
+  transition: 
+    transform .28s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+
+/* ============================
+   COLORES BULLETS
+============================ */
+
+.slide8 .bullet-item:nth-child(1){border-left-color:var(--yellow);}
+.slide8 .bullet-item:nth-child(1) .bullet-icon{color:var(--yellow);}
+
+.slide8 .bullet-item:nth-child(2){border-left-color:var(--green);}
+.slide8 .bullet-item:nth-child(2) .bullet-icon{color:var(--green);}
+
+.slide8 .bullet-item:nth-child(3){border-left-color:var(--red);}
+.slide8 .bullet-item:nth-child(3) .bullet-icon{color:var(--red);}
+
+.slide8 .bullet-item:nth-child(4){border-left-color:var(--purple);}
+.slide8 .bullet-item:nth-child(4) .bullet-icon{color:var(--purple);}
+
+.slide8 .bullet-item:nth-child(5){border-left-color:var(--orange);}
+.slide8 .bullet-item:nth-child(5) .bullet-icon{color:var(--orange);}
+
+
+
+/* ============================
+   GLOW POR COLOR
+============================ */
+
+/* amarillo */
+.slide8 .bullet-item:nth-child(1):hover{
+  box-shadow:
+    0 0 10px rgba(255,209,102,.3),
+    0 0 25px rgba(255,209,102,.25),
+    inset 0 0 8px rgba(255,209,102,.15);
+}
+
+/* verde */
+.slide8 .bullet-item:nth-child(2):hover{
+  box-shadow:
+    0 0 10px rgba(6,214,160,.35),
+    0 0 25px rgba(6,214,160,.25),
+    inset 0 0 8px rgba(6,214,160,.15);
+}
+
+/* rojo */
+.slide8 .bullet-item:nth-child(3):hover{
+  box-shadow:
+    0 0 10px rgba(239,71,111,.35),
+    0 0 25px rgba(239,71,111,.25),
+    inset 0 0 8px rgba(239,71,111,.15);
+}
+
+/* morado */
+.slide8 .bullet-item:nth-child(4):hover{
+  box-shadow:
+    0 0 10px rgba(181,23,158,.35),
+    0 0 25px rgba(181,23,158,.25),
+    inset 0 0 8px rgba(181,23,158,.15);
+}
+
+/* naranja */
+.slide8 .bullet-item:nth-child(5):hover{
+  box-shadow:
+    0 0 10px rgba(248,150,30,.35),
+    0 0 25px rgba(248,150,30,.25),
+    inset 0 0 8px rgba(248,150,30,.15);
+}
+
+
+
+
+
+/* ============================
+   STEPS
+============================ */
+
+.slide8 .visual-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.slide8 .step-container{
+  background: rgba(15,30,45,.5);
+  border:1px solid rgba(0,180,216,.2);
+  border-radius:20px;
+  padding:40px;
+  width:100%;
+  box-shadow: inset 0 0 30px rgba(0,0,0,.5),0 15px 35px rgba(0,0,0,.4);
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+
+  opacity:0;
+  animation:fadeLeft .8s ease forwards;
+  animation-delay:1.6s;
+}
+
+.slide8 .step-item{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:20px;
+  border-radius:12px;
+
+
+  transition:
+    transform .45s cubic-bezier(.22,1,.36,1),
+    box-shadow .3s ease,
+    background .3s ease,
+    opacity .3s ease;
+
+
+  opacity:0;
+  animation:fadeUp .6s ease forwards;
+}
+
+
+.slide8 .step-item:hover{
+  transform: translateY(-6px) scale(1.02);
+}
+
+
+.slide8 .step-item:nth-child(1){animation-delay:1.8s;}
+.slide8 .step-item:nth-child(2){animation-delay:2s;}
+.slide8 .step-item:nth-child(3){animation-delay:2.2s;}
+
+
+/* ============================
+   HOVER INTELIGENTE STEPS
+============================ */
+
+/* todos se vuelven un poco grises al entrar al contenedor */
+.slide8 .step-container:hover .step-item{
+  opacity:.35;
+  transform:scale(.98);
+}
+
+/* el que tiene hover vuelve a normal */
+.slide8 .step-container .step-item:hover{
+  opacity:1;
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* iluminar círculo */
+.slide8 .step-container .step-item:hover .step-circle{
+  background:var(--blue-glow);
+  color:var(--dark-bg);
+  box-shadow:0 0 15px var(--blue-glow);
+  border:none;
+}
+
+/* iluminar título */
+.slide8 .step-container .step-item:hover .step-title{
+  color:var(--blue-glow);
+}
+
+
+
+
+/* ACTIVO */
+
+.slide8 .step-item.active{
+  background:linear-gradient(90deg,rgba(0,229,255,.1) 0%,transparent 100%);
+  border:1px solid rgba(0,229,255,.3);
+  box-shadow:0 0 20px rgba(0,229,255,.05);
+}
+
+.slide8 .step-item.active .step-circle{
+  background:var(--blue-glow);
+  color:var(--dark-bg);
+  box-shadow:0 0 15px var(--blue-glow);
+  border:none;
+}
+
+.slide8 .step-item.active .step-title{
+  color:var(--blue-glow);
+}
+
+/* INACTIVO */
+
+.slide8 .step-item.inactive{
+  opacity:.6;
+}
+
+.slide8 .step-item.inactive:hover{
+  opacity:.9;
+}
+
+.slide8 .step-item.inactive .step-circle{
+  background:transparent;
+  border:2px solid var(--step-inactive);
+  color:var(--step-inactive);
+}
+
+.slide8 .step-item.inactive .step-title{
+  color:var(--text-muted);
+}
+
+/* STEP COMPONENTES */
+
+.slide8 .step-circle{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.6rem;
+  font-weight:800;
+  flex-shrink:0;
+  transition:all .3s;
+}
+
+.slide8 .step-content{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.slide8 .step-title{
+  margin:0;
+  font-size:1.3rem;
+  font-weight:700;
+}
+
+.slide8 .step-desc{
+  margin:0;
+  font-size:.95rem;
+  color:rgba(255,255,255,.5);
+}
+
+/* ============================
+   FOOTER
+============================ */
+
+.slide8 .footer{
+  margin-top:20px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.05);
+  color:rgba(255,255,255,.4);
+  font-size:.9rem;
+
+  opacity:0;
+  animation:fadeUp .6s ease forwards;
+  animation-delay:2.6s;
+}
+
+.slide8 .footer p{
+  margin:0;
+}
+
+.slide8 .page-number{
+  background:rgba(255,255,255,.1);
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:white;
+  font-weight:700;
+}
+
+/* ============================
+   ANIMACIONES
+============================ */
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeLeft{
+  from{opacity:0;transform:translateX(40px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes fadeRight{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+
+@keyframes floatSoft {
+  0% {
+    transform: translateY(-4px) scale(1.02);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+  100% {
+    transform: translateY(-4px) scale(1.02);
+  }
+}

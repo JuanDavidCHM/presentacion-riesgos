@@ -1,0 +1,458 @@
+/* ================= VARIABLES ================= */
+:root{
+--blue-light:#00b4d8;
+--blue-glow:#00e5ff;
+--yellow:#ffd166;
+--green:#10b981;
+--orange:#fb923c;
+
+--dark-bg:#0c1a2b;
+
+--text-light:#e2e8f0;
+--text-muted:#cbd5e1;
+}
+
+/* ================= CONTENEDOR PRINCIPAL ================= */
+.slide14{
+position:relative;
+width:100vw;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Montserrat',sans-serif;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 10% 20%,rgba(0,229,255,.15),transparent 40%),
+radial-gradient(circle at 85% 80%,rgba(251,146,60,.15),transparent 45%),
+linear-gradient(140deg,#02060d,#0c1a2b,#050b15);
+}
+
+/* ================= GRID FONDO ================= */
+.slide14 .bg-grid{
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+
+background-size:40px 40px;
+
+mask-image:radial-gradient(circle at center,black 45%,transparent 100%);
+-webkit-mask-image:radial-gradient(circle at center,black 45%,transparent 100%);
+
+z-index:1;
+}
+
+/* ================= PARTICULAS ================= */
+.slide14 .bg-element-1{
+position:absolute;
+inset:0;
+
+background-image:
+radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1px);
+
+background-size:120px 120px;
+opacity:.25;
+
+animation:particlesMove 50s linear infinite;
+
+z-index:1;
+}
+
+/* ================= AURORA ================= */
+.slide14 .bg-element-2{
+position:absolute;
+
+width:150%;
+height:150%;
+
+top:-25%;
+left:-25%;
+
+background:
+radial-gradient(circle at 30% 30%,rgba(0,229,255,.12),transparent 50%),
+radial-gradient(circle at 70% 60%,rgba(251,146,60,.08),transparent 60%);
+
+filter:blur(120px);
+
+animation:auroraMove 26s ease-in-out infinite alternate;
+
+z-index:0;
+}
+
+/* ================= CONTENEDOR TARJETA ================= */
+.slide14 .slide-container{
+
+position:relative;
+
+width:90%;
+max-width:1300px;
+height:85%;
+
+padding:45px 60px;
+
+display:flex;
+flex-direction:column;
+
+background:
+linear-gradient(160deg,
+rgba(12,26,43,.85),
+rgba(6,15,30,.75)
+);
+
+backdrop-filter:blur(30px);
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+0 50px 120px rgba(0,0,0,.9),
+inset 0 0 120px rgba(255,255,255,.03);
+
+color:var(--text-light);
+
+z-index:2;
+
+animation:fadeInSlide .8s cubic-bezier(.22,1,.36,1);
+}
+
+/* ================= HEADER ================= */
+.slide14 .header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:20px;
+
+border-left:5px solid var(--green);
+
+padding-left:25px;
+}
+
+.slide14 .slide-title{
+
+font-size:38px;
+font-weight:800;
+margin:0;
+
+background:linear-gradient(to right,#ffffff,#dbeafe);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+-webkit-text-fill-color:transparent;
+}
+
+/* ================= CONTENT ================= */
+.slide14 .content-area{
+
+display:flex;
+flex-direction:column;
+
+flex-grow:1;
+
+justify-content:space-evenly;
+}
+
+/* ================= HERO ================= */
+.slide14 .hero-box{
+
+display:flex;
+flex-direction:column;
+
+align-items:center;
+text-align:center;
+
+padding:20px 0;
+
+animation:slideUp .8s ease forwards;
+}
+
+.slide14 .hero-icon{
+
+font-size:4.5rem;
+
+color:var(--blue-light);
+
+filter:drop-shadow(0 0 25px rgba(0,180,216,.6));
+
+margin-bottom:25px;
+
+animation:floatIcon 4s ease-in-out infinite;
+}
+
+.slide14 .hero-title{
+
+font-size:3.2rem;
+font-weight:800;
+
+margin:0 0 20px 0;
+
+color:white;
+}
+
+.slide14 .hero-subtitle{
+
+font-size:1.2rem;
+
+color:var(--text-muted);
+
+max-width:900px;
+
+line-height:1.6;
+
+margin:0;
+}
+
+/* ================= ACTION SECTION ================= */
+.slide14 .action-section{
+
+width:100%;
+
+animation:slideUp .8s ease forwards;
+
+animation-delay:.2s;
+
+opacity:0;
+}
+
+.slide14 .section-label{
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+gap:12px;
+
+font-size:.9rem;
+
+text-transform:uppercase;
+
+letter-spacing:3px;
+
+color:var(--text-muted);
+
+margin-bottom:30px;
+}
+
+.slide14 .section-label::before,
+.slide14 .section-label::after{
+
+content:"";
+
+height:1px;
+width:60px;
+
+background:rgba(255,255,255,.1);
+}
+
+/* ================= CARDS ================= */
+.slide14 .cards-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+gap:30px;
+}
+
+/* ================= ACTION CARD ================= */
+.slide14 .action-card{
+
+position:relative;
+
+background:rgba(255,255,255,.03);
+
+border-radius:20px;
+
+padding:28px;
+
+border:1px solid rgba(255,255,255,.05);
+
+display:flex;
+align-items:center;
+
+gap:25px;
+
+transition:all .35s cubic-bezier(.22,1,.36,1);
+
+backdrop-filter:blur(12px);
+
+overflow:hidden;
+
+cursor:pointer;
+}
+
+.slide14 .action-card::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:
+radial-gradient(circle at top left,
+rgba(255,255,255,.06),
+transparent 60%);
+
+opacity:.7;
+
+pointer-events:none;
+}
+
+/* ================= CARD COLORS ================= */
+.slide14 .card-blue{border-left:4px solid var(--blue-light);}
+.slide14 .card-orange{border-left:4px solid var(--orange);}
+
+/* ================= HOVER ================= */
+.slide14 .action-card:hover{
+
+transform:translateY(-8px) scale(1.02);
+
+background:rgba(255,255,255,.06);
+}
+
+.slide14 .card-blue:hover{
+
+box-shadow:
+0 25px 60px rgba(0,0,0,.7),
+0 0 35px rgba(0,180,216,.25);
+}
+
+.slide14 .card-orange:hover{
+
+box-shadow:
+0 25px 60px rgba(0,0,0,.7),
+0 0 35px rgba(251,146,60,.25);
+}
+
+/* ================= ICON ================= */
+.slide14 .card-icon-box{
+
+width:65px;
+height:65px;
+
+border-radius:16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:1.6rem;
+
+flex-shrink:0;
+
+transition:transform .3s ease;
+}
+
+.slide14 .action-card:hover .card-icon-box{
+transform:scale(1.1);
+}
+
+.slide14 .card-blue .card-icon-box{
+background:rgba(0,180,216,.18);
+color:var(--blue-light);
+}
+
+.slide14 .card-orange .card-icon-box{
+background:rgba(251,146,60,.18);
+color:var(--orange);
+}
+
+/* ================= CARD TEXT ================= */
+.slide14 .card-content h3{
+
+font-size:1.4rem;
+
+margin:0 0 8px 0;
+
+color:white;
+
+font-weight:700;
+}
+
+.slide14 .card-content p{
+
+font-size:1rem;
+
+color:var(--text-muted);
+
+margin:0;
+
+line-height:1.5;
+}
+
+/* ================= ARROW ================= */
+.slide14 .card-arrow{
+
+font-size:1.2rem;
+
+opacity:.45;
+
+transition:all .3s ease;
+}
+
+.slide14 .action-card:hover .card-arrow{
+
+opacity:1;
+
+transform:translateX(8px);
+}
+
+/* ================= FOOTER ================= */
+.slide14 .footer{
+
+display:flex;
+
+justify-content:space-between;
+align-items:center;
+
+margin-top:20px;
+
+padding-top:25px;
+
+border-top:1px solid rgba(255,255,255,.06);
+
+color:var(--text-muted);
+
+font-size:.9rem;
+}
+
+.slide14 .slide-number{
+
+font-weight:600;
+
+letter-spacing:2px;
+}
+
+/* ================= ANIMACIONES ================= */
+@keyframes fadeInSlide{
+from{opacity:0;transform:scale(.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+@keyframes slideUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes auroraMove{
+0%{transform:translateX(-6%) translateY(-6%) rotate(0deg);}
+100%{transform:translateX(6%) translateY(10%) rotate(18deg);}
+}
+
+@keyframes particlesMove{
+from{transform:translateY(0);}
+to{transform:translateY(-600px);}
+}
+
+@keyframes floatIcon{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}

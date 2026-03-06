@@ -1,0 +1,504 @@
+/* ============================ VARIABLES ============================ */
+:root{
+--blue-light:#00b4d8;
+--blue-glow:#00e5ff;
+--yellow:#ffd166;
+--green:#06d6a0;
+--red:#ef476f;
+--purple:#b5179e;
+--orange:#f8961e;
+--dark-bg:#0c1a2b;
+--text-light:#e2e8f0;
+--text-muted:#cbd5e1;
+--step-inactive:#4a5568;
+}
+
+/* ============================ CONTENEDOR PRINCIPAL ============================ */
+.slide9{
+position:relative;
+width:100vw;
+height:100vh;
+font-family:'Montserrat',sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 20% 20%, rgba(0,180,216,.12), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(0,229,255,.08), transparent 45%),
+linear-gradient(135deg,#060c16,#0c1a2b,#09111e);
+}
+
+/* ============================ BACKGROUND ============================ */
+.slide9 .bg-grid{
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+
+background-size:40px 40px;
+
+mask-image:radial-gradient(circle at center, black 40%, transparent 100%);
+
+z-index:1;
+}
+
+.slide9 .circle-1{
+position:absolute;
+width:900px;
+height:900px;
+top:-250px;
+right:-300px;
+
+background:radial-gradient(
+circle,
+rgba(0,180,216,.25),
+rgba(0,229,255,.15),
+transparent 65%
+);
+
+filter:blur(120px);
+
+animation:floatGlow 14s ease-in-out infinite;
+
+z-index:0;
+}
+
+
+.slide9::before{
+content:"";
+position:absolute;
+
+width:600px;
+height:600px;
+
+bottom:-200px;
+left:-200px;
+
+background:radial-gradient(
+circle,
+rgba(181,23,158,.18),
+transparent 70%
+);
+
+filter:blur(110px);
+
+animation:floatGlow2 18s ease-in-out infinite;
+
+z-index:0;
+}
+
+@keyframes floatGlow2{
+0%,100%{transform:translate(0,0);}
+50%{transform:translate(60px,-40px);}
+}
+
+/* ============================ CONTENEDOR INTERNO ============================ */
+.slide9 .slide-container{
+position:relative;
+width:90%;
+max-width:1300px;
+height:92%;
+padding:50px 60px;
+
+display:flex;
+flex-direction:column;
+
+background:linear-gradient(
+160deg,
+rgba(12,26,43,.75),
+rgba(8,18,35,.65)
+);
+
+backdrop-filter:blur(16px);
+
+border-radius:26px;
+
+border:1px solid rgba(255,255,255,.06);
+
+box-shadow:
+0 35px 90px rgba(0,0,0,.75),
+0 0 0 1px rgba(255,255,255,.03) inset,
+0 0 40px rgba(0,180,216,.08);
+
+color:var(--text-light);
+
+z-index:2;
+
+animation:fadeInSlide9 .9s cubic-bezier(.22,.9,.35,1) forwards;
+
+overflow:hidden;
+}
+
+/* ============================ HEADER ============================ */
+.slide9 .header-section{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+margin-bottom:50px;
+padding-bottom:25px;
+position:relative;
+}
+
+.slide9 .header-section::after{
+content:'';
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:1px;
+background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.05));
+}
+
+.slide9 .header-section>div:first-child{
+border-left:5px solid var(--blue-light);
+padding-left:20px;
+}
+
+.slide9 .subtitle{
+color:var(--blue-light);
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:14px;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.slide9 .main-title{
+font-size:44px;
+font-weight:800;
+color:white;
+margin:0;
+}
+
+/* ============================ CONTENT AREA ============================ */
+.slide9 .content-area{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:50px;
+flex-grow:1;
+align-items:start;
+min-height:420px;
+}
+
+/* ============================ BULLETS ============================ */
+.slide9 .bullets-container{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.slide9 .bullet-item{
+--bullet-color:white;
+display:flex;
+align-items:flex-start;
+gap:22px;
+padding:16px 34px;
+border-radius:12px;
+border-left:6px solid var(--bullet-color);
+background:rgba(255,255,255,.03);
+min-height:64px;
+transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+
+.slide9 .bullet-item:hover{
+background:rgba(255,255,255,.05);
+transform:translateX(6px);
+box-shadow:0 6px 16px rgba(0,0,0,.25),0 0 8px color-mix(in srgb,var(--bullet-color) 40%,transparent);
+}
+
+.slide9 .bullet-icon{
+font-size:1.35rem;
+min-width:32px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--bullet-color);
+transition:transform .25s ease,text-shadow .25s ease;
+margin-top:12px;
+}
+
+.slide9 .bullet-item:hover .bullet-icon{
+transform:scale(1.15);
+text-shadow:0 0 6px color-mix(in srgb,var(--bullet-color) 50%,transparent);
+}
+
+.slide9 .bullet-text{
+font-size:1rem;
+line-height:1.45;
+margin-top:2px;
+margin-bottom:0;
+color:var(--text-muted);
+}
+
+.slide9 .bullet-highlight{
+color:white;
+font-weight:700;
+}
+
+/* COLORES */
+.slide9 .bullet-item:nth-child(1){--bullet-color:var(--yellow);}
+.slide9 .bullet-item:nth-child(2){--bullet-color:var(--green);}
+.slide9 .bullet-item:nth-child(3){--bullet-color:var(--red);}
+.slide9 .bullet-item:nth-child(4){--bullet-color:var(--purple);}
+.slide9 .bullet-item:nth-child(5){--bullet-color:var(--orange);}
+
+/* ============================ VISUAL CONTAINER ============================ */
+.slide9 .visual-container{
+background:rgba(15,30,45,.45);
+border:1px solid rgba(255,255,255,.05);
+border-radius:24px;
+padding:45px;
+height:90%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+/* ============================ STEPPER ============================ */
+.slide9 .stepper-progress{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:50px;
+position:relative;
+}
+
+.slide9 .step-node{
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:2;
+gap:10px;
+}
+
+.slide9 .step-circle{
+width:45px;
+height:45px;
+border-radius:50%;
+background:var(--dark-bg);
+border:2px solid var(--step-inactive);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+color:var(--step-inactive);
+transition:all .4s ease;
+}
+
+.slide9 .step-label{
+font-size:.75rem;
+text-transform:uppercase;
+letter-spacing:1px;
+color:var(--step-inactive);
+margin:0;
+}
+
+.slide9 .step-node.completed .step-circle{
+background:var(--blue-light);
+border-color:var(--blue-light);
+color:white;
+}
+
+.slide9 .step-node.active .step-circle{
+background:var(--yellow);
+border-color:var(--yellow);
+color:var(--dark-bg);
+box-shadow:0 0 14px rgba(255,209,102,.25);
+}
+
+.slide9 .step-node.active .step-label{
+color:var(--yellow);
+font-weight:700;
+}
+
+.slide9 .step-line{
+flex-grow:1;
+height:2px;
+background:var(--step-inactive);
+margin:0 -10px 25px -10px;
+}
+
+.slide9 .step-line.filled{
+background:var(--blue-light);
+}
+
+/* ============================ CONSENSO VISUAL ============================ */
+.slide9 .consensus-arrows{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+}
+
+.slide9 .visual-icon-main{
+font-size:4rem;
+color:white;
+filter:drop-shadow(0 0 12px rgba(255,255,255,.15));
+}
+
+@keyframes pulseIcon{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.12);}
+}
+
+.slide9 .arrow-item{
+font-size:1.5rem;
+color:var(--blue-light);
+}
+
+@keyframes pulseArrow{
+0%,100%{opacity:.3;transform:scale(1) rotate(45deg);}
+50%{opacity:1;transform:scale(1.15) rotate(45deg);}
+}
+
+/* ============================ FOOTER ============================ */
+.slide9 .footer{
+margin-top:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-top:20px;
+border-top:1px solid rgba(255,255,255,.05);
+color:rgba(255,255,255,.4);
+}
+
+.slide9 .page-number{
+background:var(--blue-light);
+width:32px;
+height:32px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+color:var(--dark-bg);
+font-weight:800;
+font-size:.8rem;
+}
+
+
+/* ============================
+   ANIMACIONES DE APARICIÓN
+============================ */
+
+/* Animación base */
+@keyframes fadeUpSlide9{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ============================
+   HEADER (TÍTULO Y SUBTÍTULO)
+============================ */
+
+.slide9 .header-section{
+opacity:0;
+animation:fadeUpSlide9 .7s ease forwards;
+animation-delay:.1s;
+}
+
+/* ============================
+   BULLETS IZQUIERDA
+============================ */
+
+.slide9 .bullet-item{
+opacity:0;
+animation:fadeUpSlide9 .6s ease forwards;
+}
+
+.slide9 .bullet-item:nth-child(1){animation-delay:.4s;}
+.slide9 .bullet-item:nth-child(2){animation-delay:.55s;}
+.slide9 .bullet-item:nth-child(3){animation-delay:.7s;}
+.slide9 .bullet-item:nth-child(4){animation-delay:.85s;}
+.slide9 .bullet-item:nth-child(5){animation-delay:1s;}
+
+
+/* ============================
+   COLUMNA DERECHA (CUADRO)
+============================ */
+
+.slide9 .visual-container{
+opacity:0;
+animation:fadeUpSlide9 .8s ease forwards;
+animation-delay:1.1s;
+}
+
+
+/* ============================
+   STEPPER
+============================ */
+
+.slide9 .step-node{
+opacity:0;
+animation:fadeUpSlide9 .5s ease forwards;
+}
+
+.slide9 .step-node:nth-child(1){animation-delay:1.35s;}
+.slide9 .step-node:nth-child(3){animation-delay:1.5s;}
+.slide9 .step-node:nth-child(5){animation-delay:1.65s;}
+
+
+/* ============================
+   ICONO CENTRAL
+============================ */
+
+.slide9 .visual-icon-main{
+opacity:0;
+animation:
+fadeUpSlide9 .6s ease forwards,
+pulseIcon 3s ease-in-out infinite;
+animation-delay:1.8s,2.3s;
+}
+
+
+/* ============================
+   FLECHAS
+============================ */
+
+.slide9 .arrow-item{
+opacity:0;
+animation:
+fadeUpSlide9 .5s ease forwards,
+pulseArrow 2s infinite ease-in-out;
+animation-delay:1.9s,2.4s;
+}
+
+
+/* ============================
+   FOOTER
+============================ */
+
+.slide9 .footer{
+opacity:0;
+animation:fadeUpSlide9 .6s ease forwards;
+animation-delay:2.1s;
+}
+
+
+.slide9 .visual-icon-main{
+opacity:0;
+animation:
+fadeUpSlide9 .6s ease forwards,
+pulseIcon 3s ease-in-out infinite;
+animation-delay:1.8s,2.3s;
+}
+
+
+@keyframes floatGlow{
+0%,100%{
+transform:translateY(0) translateX(0);
+}
+50%{
+transform:translateY(40px) translateX(-30px);
+}
+}

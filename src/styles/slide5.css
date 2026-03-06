@@ -1,0 +1,368 @@
+    /* ============================
+    CONTENEDOR PRINCIPAL
+    ============================ */
+    .slide5 {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at top right, #0c1a2b, #060c16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Fondo */
+    .slide5 .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(45deg, rgba(0,191,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0,191,255,0.03) 25%, transparent 25%);
+    background-size: 60px 60px;
+    z-index: 1;
+    }
+
+    /* ============================
+    CONTENEDOR INTERNO
+    ============================ */
+    .slide5 .slide-container {
+    position: relative;
+    width: 90%;
+    height: 85%;
+    background: rgba(9,18,32,0.96);
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    color: #e2e8f0;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    }
+
+    .slide5.active .slide-container {
+    animation: fadeInSlide 0.8s ease-out forwards;
+    }
+
+    /* ============================
+    HEADER
+    ============================ */
+    .slide5 .header-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    }
+
+    .slide5 .subtitle {
+    color: #00bfff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    }
+
+    .slide5 .main-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: white;
+    }
+
+    .slide5 .header-icon {
+    font-size: 32px;
+    color: #f59e0b;
+    background: rgba(245,158,11,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    }
+
+    /* ============================
+    CONTENT AREA
+    ============================ */
+    .slide5 .content-area {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    flex-grow: 1;
+    }
+
+    /* ============================
+    MATRIX
+    ============================ */
+    .slide5 .matrix-container {
+    background: rgba(30,41,59,0.25);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 60px 50px 70px 80px;
+    position: relative;
+    }
+
+    /* Grid cuadrado */
+    .slide5 .matrix-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 360px;
+    height: 360px;
+    position: relative;
+    /* Mover un poco a la derecha */
+    margin-left: 40px;
+    }
+
+    /* Celdas */
+    .slide5 .matrix-cell {
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform .3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+    z-index: 1; /* por debajo de flechas */
+    }
+
+    .slide5 .matrix-cell:hover {
+    transform: scale(1.05);
+    }
+
+    .slide5 .cell-score {
+    font-size: 36px;
+    font-weight: 900;
+    }
+
+    .slide5 .cell-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    }
+
+    /* ============================
+    AXIS ARROWS
+    ============================ */
+
+    /* Flecha vertical (Impacto) */
+    .slide5 .axis-label-y {
+    position: absolute;
+    left: -60px;       /* más a la izquierda */
+    top: 0;
+    height: 360px;     /* tamaño igual que matriz */
+    width: 4px;
+    background: #00bfff;
+    z-index: 2;         /* por delante de niveles */
+    }
+
+    .slide5 .axis-label-y::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left:6px solid transparent;
+    border-right:6px solid transparent;
+    border-bottom:12px solid #00bfff;
+    }
+
+    /* Texto eje Y encima de la flecha */
+    .slide5 .axis-label-y span {
+    position: absolute;
+    top: 185px;       /* encima de flecha */
+    left: -800%;
+    transform: translateX(-50%) rotate(-90deg);
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 3;
+    }
+
+    /* Flecha horizontal (Probabilidad) */
+    .slide5 .axis-label-x {
+    position: absolute;
+    bottom: -50px;    /* más abajo para título */
+    left: 0;
+    width: 360px;     /* igual que matriz */
+    height: 4px;
+    background: #00bfff;
+    z-index: 2;
+    }
+
+    .slide5 .axis-label-x::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
+    border-left:12px solid #00bfff;
+    }
+
+    /* Texto eje X debajo de la flecha */
+    .slide5 .axis-label-x span {
+    position: absolute;
+    top: 10px;       /* debajo de la flecha */
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 3;
+    }
+
+    /* ============================
+    ESCALA IMPACTO (Y) VERTICAL
+    ============================ */
+    .slide5 .level-y {
+    position: absolute;
+    left: -25px;        /* ajusta la distancia de la matriz */
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: normal; /* permite que el texto sea vertical */
+    writing-mode: vertical-rl;  /* clave: texto vertical */
+    text-orientation: mixed;    /* mantiene letras legibles */
+    z-index: 1;
+    }
+
+    .slide5 .level-y.top { top: 0%; transform: translateY(0%); }
+    .slide5 .level-y.mid { top: 50%; transform: translateY(-50%); }
+    .slide5 .level-y.low { bottom: 0%; transform: translateY(0%); }
+
+    /* ============================
+    ESCALA PROBABILIDAD (X)
+    ============================ */
+    .slide5 .level-x {
+    position: absolute;
+    bottom: -25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+    z-index: 1;           /* por debajo de flechas */
+    }
+
+    .slide5 .level-x.left { left: 0%; transform: translateX(0%); }
+    .slide5 .level-x.mid { left: 50%; transform: translateX(-50%); }
+    .slide5 .level-x.right { right: 0%; transform: translateX(0%); }
+
+    /* ============================
+    INFO DERECHA
+    ============================ */
+    .slide5 .info-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(15,23,42,0.35);
+    border-radius: 18px;
+    padding: 30px;
+    }
+
+    /* bullets */
+    .slide5 .bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    }
+
+    .slide5 .bullet-item {
+    display: flex;
+    gap: 15px;
+    }
+
+    .slide5 .bullet-icon {
+    color: #f59e0b;
+    font-size: 10px;
+    margin-top: 6px;
+    }
+
+    .slide5 .bullet-text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    }
+
+    .slide5 .highlight {
+    font-weight: 700;
+    color: white;
+    }
+
+    /* ============================
+    LEYENDA
+    ============================ */
+    .slide5 .legend-box {
+    background: #0b2545;
+    border-radius: 14px;
+    padding: 22px;
+    }
+
+    .slide5 .legend-title {
+    color: #00bfff;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    }
+
+    .slide5 .legend-items {
+    display: flex;
+    justify-content: space-between;
+    }
+
+    .slide5 .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    }
+
+    .slide5 .color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    }
+
+    /* ============================
+    COLORES
+    ============================ */
+    .slide5 .bg-low { background:#10b981; }
+    .slide5 .bg-med { background:#f59e0b; }
+    .slide5 .bg-high { background:#ef4444; }
+
+    .slide5 .text-green { color:#10b981; }
+    .slide5 .text-yellow { color:#f59e0b; }
+    .slide5 .text-red { color:#ef4444; }
+
+    /* ============================
+    FOOTER
+    ============================ */
+    .slide5 .footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 15px;
+    }
+
+    .slide5 .footer p {
+    display: none;
+    }
+
+    .slide5 .page-number {
+    background:#1e293b;
+    width:35px;
+    height:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    color:white;
+    font-weight:800;
+    }
+
+    /* ============================
+    ANIMACIÓN
+    ============================ */
+    @keyframes fadeInSlide {
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+    }

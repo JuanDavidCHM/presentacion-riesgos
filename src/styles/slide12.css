@@ -1,0 +1,489 @@
+/* ================= VARIABLES ================= */
+:root{
+    --blue-light:#00b4d8;
+    --blue-glow:#00e5ff;
+    --yellow:#ffd166;
+    --green:#06d6a0;
+
+    --dark-bg:#0c1a2b;
+
+    --text-light:#e2e8f0;
+    --text-muted:#cbd5e1;
+}
+
+/* ================= CONTENEDOR PRINCIPAL ================= */
+.slide12{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Montserrat',sans-serif;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at 15% 20%, rgba(0,180,216,.18), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(255,209,102,.12), transparent 50%),
+    linear-gradient(140deg,#04080f,#0c1a2b,#060d18);
+}
+
+/* ================= GRID FONDO ================= */
+.slide12 .bg-grid{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+
+    background-size:40px 40px;
+
+    mask-image:radial-gradient(circle at center,black 40%,transparent 100%);
+
+    z-index:1;
+}
+
+/* ================= PARTICULAS ================= */
+.slide12::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+    radial-gradient(circle,rgba(255,255,255,.15) 1px,transparent 1px);
+
+    background-size:120px 120px;
+
+    opacity:.25;
+
+    animation:particlesMove 40s linear infinite;
+
+    z-index:1;
+}
+
+/* ================= AURORA ================= */
+.slide12::before{
+    content:"";
+    position:absolute;
+
+    width:140%;
+    height:140%;
+
+    top:-20%;
+    left:-20%;
+
+    background:
+    radial-gradient(circle at 30% 30%,rgba(0,229,255,.12),transparent 50%),
+    radial-gradient(circle at 70% 60%,rgba(255,209,102,.08),transparent 60%);
+
+    filter:blur(120px);
+
+    animation:auroraMove 22s ease-in-out infinite alternate;
+
+    z-index:0;
+}
+
+/* ================= CONTENEDOR ================= */
+.slide12 .slide-container{
+
+    position:relative;
+
+    width:90%;
+    max-width:1300px;
+    height:85%;
+
+    padding:45px 60px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:linear-gradient(
+        160deg,
+        rgba(12,26,43,.9),
+        rgba(8,18,35,.75)
+    );
+
+    backdrop-filter:blur(25px);
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 40px 100px rgba(0,0,0,.8),
+    inset 0 0 80px rgba(255,255,255,.02);
+
+    color:var(--text-light);
+
+    z-index:2;
+
+    animation:fadeInSlide .9s cubic-bezier(.22,1,.36,1);
+}
+
+/* ================= HEADER ================= */
+.slide12 .header-section{
+
+    position:relative;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:45px;
+
+    border-left:5px solid var(--blue-light);
+
+    padding-left:25px;
+}
+
+/* linea luminosa animada */
+.slide12 .header-section::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-10px;
+
+    width:120px;
+    height:3px;
+
+    background:linear-gradient(
+    90deg,
+    transparent,
+    var(--blue-glow),
+    transparent
+    );
+
+    animation:headerGlow 3s infinite;
+}
+
+.slide12 .subtitle{
+
+    color:var(--blue-light);
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    margin:0 0 6px;
+}
+
+.slide12 .main-title{
+
+    font-size:44px;
+
+    font-weight:800;
+
+    margin:0;
+
+    background:linear-gradient(
+    to right,
+    #ffffff,
+    #dbeafe
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================= GRID ================= */
+.slide12 .content-area{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:35px;
+
+    flex-grow:1;
+}
+
+/* ================= CARDS ================= */
+.slide12 .column-card{
+
+    position:relative;
+
+    background:rgba(255,255,255,0.03);
+
+    border-radius:22px;
+
+    padding:32px;
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    display:flex;
+    flex-direction:column;
+
+    transition:all .45s cubic-bezier(.22,1,.36,1);
+
+    backdrop-filter:blur(12px);
+
+    overflow:hidden;
+
+    animation:slideUp .7s ease-out forwards;
+}
+
+/* glow interior */
+.slide12 .column-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:radial-gradient(
+    circle at top,
+    rgba(255,255,255,.06),
+    transparent 70%
+    );
+
+    opacity:.6;
+
+    pointer-events:none;
+}
+
+.slide12 .card-left{
+    border-top:4px solid var(--blue-light);
+    animation-delay:.2s;
+}
+
+.slide12 .card-right{
+    border-top:4px solid var(--yellow);
+    animation-delay:.35s;
+}
+
+.slide12 .column-card:hover{
+
+    transform:translateY(-8px) scale(1.02);
+
+    background:rgba(255,255,255,.07);
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.7),
+    0 0 35px rgba(0,229,255,.15);
+}
+
+/* ================= CARD HEADER ================= */
+.slide12 .card-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:28px;
+}
+
+.slide12 .card-icon-wrapper{
+
+    font-size:2.2rem;
+
+    filter:drop-shadow(0 0 14px currentColor);
+}
+
+.slide12 .card-title{
+
+    font-size:1.8rem;
+
+    font-weight:700;
+
+    margin:0;
+
+    color:white;
+}
+
+/* ================= BULLETS ================= */
+.slide12 .bullet-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+    margin-bottom:18px;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:rgba(0,0,0,.25);
+
+    border:1px solid rgba(255,255,255,.04);
+
+    transition:all .35s ease;
+}
+
+.slide12 .bullet-item:hover{
+
+    background:rgba(255,255,255,.06);
+
+    transform:translateX(6px);
+}
+
+/* ================= BULLET ICON ================= */
+.slide12 .bullet-marker{
+
+    min-width:30px;
+    height:30px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:.8rem;
+
+    margin-top:3px;
+}
+
+.slide12 .left-marker{
+
+    background:rgba(0,180,216,.2);
+
+    color:var(--blue-light);
+
+    border:1px solid var(--blue-light);
+}
+
+.slide12 .right-marker{
+
+    background:rgba(255,209,102,.2);
+
+    color:var(--yellow);
+
+    border:1px solid var(--yellow);
+}
+
+/* ================= TEXTO ================= */
+.slide12 .bullet-text{
+
+    margin:0;
+
+    font-size:1.08rem;
+
+    line-height:1.55;
+
+    color:var(--text-muted);
+}
+
+.slide12 .bullet-text strong{
+
+    color:white;
+
+    font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+.slide12 .footer{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    opacity:.6;
+}
+
+.slide12 .page-number{
+    position:absolute;
+    bottom:25px;
+    right:35px;
+
+    background:var(--blue-light);
+    width:34px;
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    color:var(--dark-bg);
+    font-weight:800;
+    font-size:.8rem;
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes fadeInSlide{
+
+    from{
+        opacity:0;
+        transform:scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+@keyframes slideUp{
+
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes auroraMove{
+
+    0%{
+        transform:translateX(-5%) translateY(-5%) rotate(0deg);
+    }
+
+    100%{
+        transform:translateX(6%) translateY(8%) rotate(15deg);
+    }
+
+}
+
+@keyframes particlesMove{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-500px);
+    }
+
+}
+
+@keyframes headerGlow{
+
+    0%{
+        opacity:.3;
+        transform:translateX(-40px);
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:.3;
+        transform:translateX(40px);
+    }
+
+}

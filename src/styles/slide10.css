@@ -1,0 +1,611 @@
+/* ================= VARIABLES ================= */
+
+:root{
+--blue-light:#00b4d8;
+--blue-glow:#00e5ff;
+--yellow:#ffd166;
+--green:#06d6a0;
+--red:#ef476f;
+--purple:#b5179e;
+--orange:#f8961e;
+
+--dark-bg:#0c1a2b;
+
+--text-light:#e2e8f0;
+--text-muted:#cbd5e1;
+
+--step-inactive:#4a5568;
+}
+
+/* ================= CONTENEDOR ================= */
+
+.slide10{
+position:relative;
+width:100vw;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-family:'Montserrat',sans-serif;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 20% 20%,rgba(0,180,216,.12),transparent 40%),
+radial-gradient(circle at 80% 70%,rgba(0,229,255,.08),transparent 45%),
+linear-gradient(135deg,#060c16,#0c1a2b,#09111e);
+}
+
+/* ================= BACKGROUND ================= */
+
+.slide10 .bg-grid{
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+
+background-size:40px 40px;
+
+mask-image:radial-gradient(circle at center,black 40%,transparent 100%);
+
+z-index:1;
+}
+
+.slide10 .circle-1{
+position:absolute;
+
+width:900px;
+height:900px;
+
+top:-250px;
+right:-300px;
+
+background:
+radial-gradient(
+circle,
+rgba(0,180,216,.25),
+rgba(0,229,255,.15),
+transparent 65%
+);
+
+filter:blur(120px);
+
+animation:floatGlow 14s ease-in-out infinite;
+
+z-index:0;
+}
+
+/* ================= CONTENEDOR INTERNO ================= */
+
+.slide10 .slide-container{
+position:relative;
+
+width:90%;
+max-width:1300px;
+height:92%;
+
+padding:50px 60px;
+
+display:flex;
+flex-direction:column;
+
+background:
+linear-gradient(
+160deg,
+rgba(12,26,43,.75),
+rgba(8,18,35,.65)
+);
+
+backdrop-filter:blur(16px);
+
+border-radius:26px;
+
+border:1px solid rgba(255,255,255,.06);
+
+box-shadow:0 35px 90px rgba(0,0,0,.75);
+
+color:var(--text-light);
+
+z-index:2;
+
+animation:fadeInSlide .9s cubic-bezier(.22,.9,.35,1) forwards;
+}
+
+/* ================= HEADER ================= */
+
+.slide10 .header-section{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+
+margin-bottom:40px;
+padding-bottom:25px;
+
+position:relative;
+}
+
+.slide10 .header-section::after{
+content:"";
+position:absolute;
+
+bottom:0;
+left:0;
+
+width:100%;
+height:1px;
+
+background:
+linear-gradient(
+90deg,
+rgba(255,255,255,.15),
+rgba(255,255,255,.05)
+);
+}
+
+.slide10 .header-section>div:first-child{
+border-left:5px solid var(--blue-light);
+padding-left:20px;
+}
+
+.slide10 .subtitle{
+color:var(--blue-light);
+
+text-transform:uppercase;
+letter-spacing:2px;
+
+font-size:14px;
+font-weight:700;
+
+margin:0 0 8px;
+}
+
+.slide10 .main-title{
+font-size:44px;
+font-weight:800;
+color:white;
+margin:0;
+}
+
+/* ================= CONTENT ================= */
+
+.slide10 .content-area{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:40px;
+flex-grow:1;
+}
+
+/* ================= BULLETS ================= */
+
+.slide10 .bullets-container{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.slide10 .bullet-item{
+
+position:relative;
+display:flex;
+align-items:center;
+gap:20px;
+
+padding:22px 26px;
+
+min-height:80px;
+
+border-radius:14px;
+
+background:rgba(255,255,255,.03);
+
+border-left:4px solid var(--blue-light);
+
+transition:
+transform .35s cubic-bezier(.22,.9,.35,1),
+box-shadow .35s ease,
+background .35s ease;
+
+cursor:pointer;
+
+overflow:hidden;
+}
+
+/* luz cursor */
+
+.slide10 .bullet-item::before{
+
+content:"";
+position:absolute;
+
+inset:0;
+
+background:
+radial-gradient(
+circle at var(--x) var(--y),
+rgba(255,255,255,.12),
+transparent 60%
+);
+
+opacity:0;
+
+transition:.3s;
+}
+
+.slide10 .bullet-item:hover::before{
+opacity:1;
+}
+
+/* hover */
+
+.slide10 .bullet-item:hover{
+
+transform:
+translateX(12px)
+translateY(-6px)
+scale(1.03);
+
+background:rgba(255,255,255,.06);
+
+box-shadow:
+0 0 0 1px rgba(255,255,255,.08),
+0 0 25px currentColor,
+0 15px 40px rgba(0,0,0,.6);
+
+animation:floatCard 2.8s ease-in-out infinite;
+}
+
+/* iconos */
+
+.slide10 .bullet-icon{
+font-size:1.5rem;
+transition:.35s;
+}
+
+.slide10 .bullet-item:hover .bullet-icon{
+
+transform:scale(1.35);
+
+filter:
+drop-shadow(0 0 10px currentColor)
+drop-shadow(0 0 20px currentColor);
+}
+
+.slide10 .bullet-text{
+font-size:1.05rem;
+margin:0;
+color:var(--text-muted);
+line-height:1.4;
+}
+
+.slide10 .bullet-highlight{
+color:white;
+font-weight:700;
+}
+
+/* colores */
+
+.slide10 .bullet-item:nth-child(1){
+border-left-color:var(--yellow);
+color:var(--yellow);
+}
+
+.slide10 .bullet-item:nth-child(2){
+border-left-color:var(--orange);
+color:var(--orange);
+}
+
+.slide10 .bullet-item:nth-child(3){
+border-left-color:var(--green);
+color:var(--green);
+}
+
+.slide10 .bullet-item:nth-child(4){
+border-left-color:var(--red);
+color:var(--red);
+}
+
+.slide10 .bullet-item:nth-child(5){
+border-left-color:var(--blue-glow);
+color:var(--blue-glow);
+}
+
+/* ================= PANEL DERECHO ================= */
+
+.slide10 .visual-container{
+
+position:relative;
+
+background:
+linear-gradient(
+145deg,
+rgba(20,40,60,.55),
+rgba(10,20,35,.45)
+);
+
+border-radius:24px;
+
+padding:35px;
+
+display:flex;
+flex-direction:column;
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+box-shadow:
+inset 0 0 35px rgba(0,229,255,.08),
+0 20px 50px rgba(0,0,0,.6);
+
+transition:.4s;
+
+overflow:hidden;
+}
+
+.slide10 .visual-container::before{
+
+content:"";
+position:absolute;
+
+inset:-1px;
+
+border-radius:24px;
+
+background:
+linear-gradient(
+120deg,
+transparent,
+rgba(0,229,255,.5),
+transparent
+);
+
+opacity:.2;
+pointer-events:none;
+}
+
+.slide10 .visual-container:hover{
+
+transform:translateY(-6px);
+
+box-shadow:
+inset 0 0 40px rgba(0,229,255,.12),
+0 30px 70px rgba(0,0,0,.8);
+}
+
+/* ================= STEPPER ================= */
+
+.slide10 .stepper-container{
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.slide10 .step-item{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+}
+
+.slide10 .step-circle{
+
+width:38px;
+height:38px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-weight:700;
+
+border:2px solid var(--step-inactive);
+color:var(--step-inactive);
+}
+
+.slide10 .step-active{
+
+background:var(--yellow);
+
+border-color:var(--yellow);
+
+color:var(--dark-bg);
+
+box-shadow:
+0 0 10px var(--yellow),
+0 0 20px var(--yellow),
+0 0 35px rgba(255,209,102,.7);
+
+transform:scale(1.08);
+}
+
+.slide10 .step-label{
+font-size:.75rem;
+letter-spacing:1px;
+text-transform:uppercase;
+font-weight:700;
+color:var(--yellow);
+opacity:.9;
+}
+
+.slide10 .step-line{
+width:50px;
+height:2px;
+background:var(--step-inactive);
+margin:0 6px;
+}
+
+.slide10 .active-line{
+background:var(--yellow);
+}
+
+/* ================= TABLA ================= */
+
+.slide10 .strategy-table{
+width:100%;
+border-collapse:separate;
+border-spacing:0 10px;
+margin-top:10px;
+}
+
+.slide10 .strategy-table th{
+
+text-align:left;
+
+color:var(--blue-light);
+
+font-size:.85rem;
+
+text-transform:uppercase;
+
+padding:0 10px 10px;
+
+letter-spacing:1px;
+}
+
+.slide10 .strategy-table td{
+
+background:rgba(255,255,255,.03);
+
+padding:14px 16px;
+
+font-size:.95rem;
+
+transition:.25s;
+}
+
+.slide10 .strategy-table td:first-child{
+
+border-radius:10px 0 0 10px;
+
+color:var(--yellow);
+
+font-weight:700;
+}
+
+.slide10 .strategy-table td:last-child{
+
+border-radius:0 10px 10px 0;
+
+color:var(--text-muted);
+}
+
+.slide10 .strategy-table tr:hover td{
+
+background:rgba(255,255,255,.09);
+
+transform:scale(1.02);
+
+box-shadow:0 0 12px rgba(0,229,255,.15);
+}
+
+/* ================= FOOTER ================= */
+
+.slide10 .footer{
+
+margin-top:auto;
+
+display:flex;
+
+justify-content:flex-end;
+
+padding-top:20px;
+
+position:relative;
+}
+
+.slide10 .footer::before{
+
+content:"";
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:1px;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.18),
+rgba(255,255,255,.08),
+transparent
+);
+}
+
+.slide10 .page-number{
+
+background:var(--blue-light);
+
+width:32px;
+height:32px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:50%;
+
+color:var(--dark-bg);
+
+font-weight:800;
+font-size:.8rem;
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes fadeInSlide{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes floatGlow{
+
+0%,100%{
+transform:translate(0,0);
+}
+
+50%{
+transform:translate(-20px,30px);
+}
+
+}
+
+/* flotacion tarjetas */
+
+@keyframes floatCard{
+
+0%,100%{
+transform:translateX(12px) translateY(-6px) scale(1.03);
+}
+
+50%{
+transform:translateX(12px) translateY(-12px) scale(1.03);
+}
+
+}
+
+/* delays */
+
+.slide10 .bullet-item:nth-child(1){animation:fadeInSlide .5s ease forwards .3s;opacity:0;}
+.slide10 .bullet-item:nth-child(2){animation:fadeInSlide .5s ease forwards .4s;opacity:0;}
+.slide10 .bullet-item:nth-child(3){animation:fadeInSlide .5s ease forwards .5s;opacity:0;}
+.slide10 .bullet-item:nth-child(4){animation:fadeInSlide .5s ease forwards .6s;opacity:0;}
+.slide10 .bullet-item:nth-child(5){animation:fadeInSlide .5s ease forwards .7s;opacity:0;}
+
+.slide10 .visual-container{
+animation:fadeInSlide .8s ease forwards .8s;
+opacity:0;
+}

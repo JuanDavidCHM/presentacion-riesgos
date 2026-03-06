@@ -1,0 +1,72 @@
+/* Tarjeta de slide genérica */
+.slide-content {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  padding: 60px 80px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  max-width: 800px;
+}
+
+/* Títulos */
+.slide-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+/* Texto descriptivo */
+.slide-content p {
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+/* ============================
+   GLOBAL BACKGROUND
+============================ */
+
+.global-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at top left, #0c1a2b, #060c16);
+  overflow: hidden;
+}
+
+/* Círculo oscuro */
+.global-bg .bg-circle-1 {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: #1e293b;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: float1 12s ease-in-out infinite alternate;
+}
+
+/* Círculo azul */
+.global-bg .bg-circle-2 {
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  background: #0ea5e9;
+  border-radius: 50%;
+  opacity: 0.05;
+  animation: float2 15s ease-in-out infinite alternate;
+}
+
+/* Animaciones */
+@keyframes float1 {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+
+@keyframes float2 {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
